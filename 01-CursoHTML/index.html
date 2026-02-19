@@ -1,0 +1,768 @@
+<!--! -->
+<!DOCTYPE html>
+<!--! lang es el atributo del idioma en el cuál vamos a escribir el contenido. Para indicar un público muy específico se podría usar un subtipo, por ejemplo "es-MX" para español de México -->
+<html lang="es">
+
+<head>
+	<!--! charset es el juego de caracteres en los que está codificada una página -->
+	<!--! UTF-8 es un juego de caracteres que incluye la mayoría de los caracteres de todos los idiomas -->
+	<meta charset="UTF-8">
+	<!--! Esta metaetiqueta tiene dos atributos: name y content. El viewport es la zona visible del navegador donde se visualiza o renderiza el contenido. Dentro de content indicamos que el ancho del viewport debe ser igual al ancho del dispositivo y que el nivel de zoom inicial debe ser 1 -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!--! El título de la página se muestra en la pestaña del navegador. Es recomendable que tenga entre 55 y 65 caracteres. -->
+	<title>Aprendiendo HTML</title>
+	<!--! metaetiqueta de descripción para motores de búsqueda. Es recomendable que tenga entre 150 y 165 caracteres. Se utiliza para explicarle a la persona qué contenido va a encontrarse en este html -->
+	<meta name="description" content="En esta página estamos aprendiendo los fundamentos HTML con jonmircha">
+	<!--! La etiqueta link se utiliza para enlazar hojas de estilo, documentos de texto, mapas de sitio, iconos, entre otros. El atributo rel nos indica el tipo de documento al que se hace referencia. El atributo href (hypertext reference) nos indica la ruta del archivo al que queremos enlazar -->
+	<link rel="stylesheet" href="assets/estilos.css">
+
+	<!--* Metaetiquetas para SEO y Móviles -->
+	<!--
+		! Esta etiqueta hace referencia a la url canonical. En el href debemos colocar la URL canónica del documento.
+		! La Url canónica podríamos verse que es la URL "limpia", es decir, en ocasiones otros sitios o páginas re direccionan a nuestro contenido pero pasando query params. Entonces para indicarle a los motores de búsqueda cuál es la URL principal debemos usar esta etiqueta.
+		! No se trata solo de redirecciones externas ni únicamente de query params.
+		! La etiqueta canonical se usa cuando una misma página puede accederse desde varias URLs distintas, por ejemplo:
+
+		https://midominio.com/producto
+		https://midominio.com/producto?ref=facebook
+		https://midominio.com/producto?utm_source=ads
+		https://midominio.com/categoria/producto
+
+		! Aunque el contenido sea el mismo, para Google son URLs distintas. Entonces usamos:
+		! <link rel="canonical" href="https://midominio.com/producto">
+		! para decirle: “Esta es la versión oficial y principal. Las demás son variantes.”
+	-->
+	<link rel="canonical" href="https://tudominio.com/la-url-canonica">
+
+	<!--! Otras etiquetas que no tienen que ver con SEO, pero que complementan toda la experiencia de las meta etiquetas, son por ejemplo, la etiqueta de favicon y del apple touch icon -->
+	<!--! La imagen favicon se recomienda utilizar una png, ya que los dispositivos móviles suelen soportar este formato -->
+	<link rel="icon" href="img/favicon.png">
+	<!--! La imagen apple-touch-icon se visualiza cuando se agrega la página en la pantalla de inicio de un dispositivo móvil -->
+	<link rel="apple-touch-icon" href="img/favicon.png">
+	<!--! Esta meta etiqueta permite cambiar el color de la barra de direcciones del dispositivo móvil -->
+	<meta name="theme-color" content="#ff6600">
+	<!--* Meta etiquetas para Redes Sociales (el orden no es importante) -->
+	<!--
+		! Se utilizan para que al momento de compartir la página en alguna red social, pueda mostrar información relevante como el título, la descripción y la imagen destacada
+		! Este protocolo se llama Open Graph: https://ogp.me/
+		! Este es un protocolo para compartir contenido de manera enriquecida en redes sociales.
+	-->
+	<!--! Si se quiere compartir cierto contenido en las redes sociales, podemos ir a la sección de desarrolladores de cada red social, para ver todas las herramientas que ofrecen -->
+	<meta property="og:title" content="Aprendiendo HTML">
+	<meta property="og:description" content="En esta página estamos aprendiendo los fundamentos HTML con jonmircha">
+	<!--! NO podemos usar rutas relativas para la imagen destacada, debe ser una URL absoluta -->
+	<meta property="og:image" content="https://tudominio.com/img/periodic-table-of-html-elements.png">
+	<!--! Es recomendable que la URL canónica sea la misma que la URL de la página. No es obligatorio indicar el index.html -->
+	<meta property="og:url" content="https://tudominio.com/index.html">
+	<!--! Meta etiqueta para X (antes Twitter). Para ver más información: https://docs.x.com/overview -->
+	<meta name="twitter:card" content="summary">
+
+	<style>
+		h2 {
+			color: orangered;
+		}
+	</style>
+</head>
+
+<body>
+	<h2 id="inicio">Aprendiendo HTML</h2>
+	<p>Hola, escribiendo mi primer documento HTML.</p>
+	<p>Aprendiendo sobre Diseño Web</p>
+	<h3>Temario del curso</h3>
+	<ul>
+		<!--* Enlaces internos -->
+		<!--! Para navegar a diferentes secciones dentro de la misma página se requiere un identificador único en cada sección. Podemos indicar el archivo donde está el elemento seguido del identificador o simplemente se podría usar el identificador -->
+		<li><a href="index.html#encabezados">Encabezados HTML</a></li>
+		<li><a href="index.html#texto-basico">Etiquetas de Texto Básicas</a></li>
+		<li><a href="index.html#texto-semantico">Etiquetas de Texto Semánticas</a></li>
+		<li><a href="#saltos">Etiquetas de Saltos</a></li>
+		<li><a href="#formateo">Etiquetas de Formateo</a></li>
+		<li><a href="#estructurales">Etiquetas Semánticas Estructurales</a></li>
+		<li><a href="#bloque-vs-linea">Etiquetas de Bloque vs Etiquetas de Línea</a></li>
+		<li><a href="#estilos-css">Estilos CSS en HTML</a></li>
+		<li><a href="#scripts-html">Scripts en HTML</a></li>
+		<li><a href="#imagenes">Imágenes</a></li>
+		<li><a href="#svg">SVG</a></li>
+		<li><a href="#figuras">Figuras</a></li>
+		<li><a href="#listas-ordenadas">Listas Ordenadas</a></li>
+		<li><a href="#listas-desordenadas">Listas Desordenadas</a></li>
+		<li><a href="#listas-definicion">Listas de Definición</a></li>
+		<li><a href="#tablas">Tablas</a></li>
+		<li><a href="#enlaces">Enlaces</a></li>
+		<li><a href="#elementos-interactivos">Elementos Interactivos</a></li>
+		<li><a href="#audio-video">Audio y Video</a></li>
+		<li><a href="#iframes">Iframes</a></li>
+		<li><a href="#formularios">Formularios</a></li>
+		<li><a href="#data-attributes">Data Atributtes</a></li>
+		<li><a href="#meta-seo">Metaetiquetas para SEO</a></li>
+		<li><a href="#accessibilidad-web">Accesibilidad Web</a></li>
+	</ul>
+	<hr>
+
+	<h2 id="encabezados">Encabezados HTML</h2>
+	<h1>Encabezado de nivel 1 - solo puede existir un h1 por documento html</h1>
+	<h2>Encabezado de nivel 2</h2>
+	<h3>Encabezado de nivel 3</h3>
+	<h4>Encabezado de nivel 4</h4>
+	<h5>Encabezado de nivel 5</h5>
+	<h6>Encabezado de nivel 6</h6>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquetas de formato -->
+	<h2 id="texto-basico">Etiquetas de Texto Básicas</h2>
+	<p>
+		Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quasi, hic, voluptas suscipit animi deleniti sit dicta,
+		quos alias unde magnam illum consectetur. Quisquam, obcaecati nesciunt recusandae natus non consequuntur
+		praesentium.
+	</p>
+	<p>
+		Palabra en:
+		<b>negrita</b>,
+		<i>itálica o cursiva</i>,
+		<u>subrayado</u>,
+		<s>tachado</s>,
+		<mark>resaltado</mark>,
+		E = mC<sup>2</sup>,
+		H<sub>2</sub>O,
+		<small>letras pequeñas</small>
+	</p>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquetas semánticas -->
+	<h2 id="texto-semantico">Etiquetas de Texto Semánticas</h2>
+	<p>
+		<!--! Etiqueta utilizada para resaltar texto importante -->
+		<strong>Este texto es IMPORTANTE</strong>.
+		<!--! Etiqueta utilizada para enfatizar texto -->
+		<em>Este texto hace ÉNFASIS</em>
+	</p>
+
+	<!--! Cita textual o extracto de otro texto. -->
+	<blockquote>
+		Yo sólo sé, que no se nada
+	</blockquote>
+	<!--! Etiqueta utilizada para citar al autor de la cita -->
+	<cite>Sócrates</cite>
+	<br>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquestas de salto -->
+	<h2 id="saltos">Etiquetas de Saltos</h2>
+	<p>
+		Lorem ipsum dolor sit amet consectetur adipisicing elit.<br>Nesciunt voluptate unde quae ipsum sequi nobis, ratione
+		tempora excepturi incidunt hic quo laborum delectus voluptatum illo mollitia placeat nam ipsam illum.<br>Lorem ipsum
+		dolor sit amet consectetur adipisicing elit.<br>Nesciunt voluptate unde quae ipsum sequi nobis, ratione
+		tempora excepturi incidunt hic quo laborum delectus voluptatum illo mollitia placeat nam ipsam illum.
+	</p>
+	<!--! Esta etiqueta se utiliza para dar un "salto semántico de contenido" -->
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquetas de formateo -->
+	<h2 id="formateo">Etiquetas de formateo</h2>
+	<p>
+		<!--! Cuando queremos que el navegador respete el "pre formateo" que damos, utilizamos la etiqueta <pre> -->
+	<pre>
+	Tareas por hacer:
+	- HTML
+		- Terminar de grabar las secciones de este curso.
+		- Editar en un solo vídeo.
+	- CSS
+		- Comenzar a grabar secciones CSS.
+		- Editar en un solo vídeo.
+	</pre>
+	</p>
+
+	<p>
+		<!--! Etiqueta utilizada para mostrar código fuente -->
+		<code>Este texto está en formato de código</code>
+	</p>
+
+	<p>
+	<pre>
+			<code>
+				import React from 'react';
+				import Title from './Title';
+
+				function App() {
+					return &lt;Title /&gt;
+				}
+			</code>
+		</pre>
+	</p>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquetas semánticas estructurales -->
+	<!--! Estas etiquetas nos van a permitir definir "zonas de maquetación". La maquetación es el proceso de delimitar cuál es el área de la diferentes secciones de nuestro sitio web -->
+	<h2 id="estructurales">Etiquetas Semánticas Estructurales</h2>
+	<div>div - Es una etiqueta contenedora que no tiene semántica propia.</div>
+
+	<header>header - Cabecera de un sitio web o de una sección</header>
+	<main>main - Define la sección principal del documento, solo puede existir una etiqueta main por documento</main>
+	<footer>footer - Pie de página de un sitio web o de una sección</footer>
+	<nav>nav - Representa una navegación. Es decir, un conjunto de enlaces que formen un menú de navegación (o una
+		botonera)</nav>
+	<article>article - Representa una sección autocontenido (que por sí sola se explica). Es decir, si solo nos enfocamos
+		en esta sección, por sí sola por cómo está estructurada y armada, se entiende todo el contenido sin tener contexto
+		de
+		toda la interfaz del sitio</article>
+	<aside>aside - Representa contenido complementario o secundario</aside>
+	<section>section - Representa una sección de contenido genérico</section>
+	<address>address - Representa una información de contacto</address>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Etiquetas de bloque vs Etiquetas de línea -->
+	<h2 id="bloque-vs-linea">Etiquetas de Bloque vs Etiquetas de Línea</h2>
+	<div style="background-color: yellow;">
+		La etiqueta de bloque por excelencia es la div. Una etiqueta de bloque es aquella que genera saltos de línea con
+		sus etiquetas hermanas, es decir, genera un salto de línea antes y después de su contenido ("desplazando" otros
+		elementos hermanos). Además ocupa todo el ancho disponible de su contenedor padre.
+	</div>
+	<span style="background-color: greenyellow;">
+		La etiqueta de línea por excelencia es la span. Una etiqueta de línea solo ocupa el espacio necesario para su
+		contenido, sin generar saltos de línea (ni arriba ni abajo).
+	</span>
+	<span>Hola, soy otra span</span>
+	<br>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Estilos CSS en HTML -->
+	<h2 id="estilos-css">Estilos CSS en HTML</h2>
+	<p>Existen tres formas de aplicar estilos CSS en HTML:</p>
+	<ol>
+		<li>Estilos en línea (inline styles): Se aplican directamente en la etiqueta HTML utilizando el atributo "style".
+		</li>
+		<li>Estilos internos (internal styles): Se definen dentro de una etiqueta &lt;style&gt; en la sección &lt;head&gt;
+			del documento HTML.</li>
+		<li>Estilos externos (external styles): Se crean en un archivo CSS separado y se enlazan al documento HTML
+			utilizando la etiqueta &lt;link&gt;.</li>
+	</ol>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Scripts en HTML -->
+	<h2 id="scripts-html">Scripts en HTML</h2>
+	<p>Existen tres formas de incluir scripts en HTML:</p>
+	<ol>
+		<li>Scripts en línea (inline scripts): Se escriben directamente dentro de una etiqueta &lt;script&gt; en el
+			documento HTML (no es muy recomendable).</li>
+		<li>Scripts internos (internal scripts): Se definen dentro de una etiqueta &lt;script&gt; en la sección &lt;head&gt;
+			o &lt;body&gt; del documento HTML (lo más recomendable es hacerlo al final antes de cerrar el body, a menos que
+			sea necesario en el head).</li>
+		<li>Scripts externos (external scripts): Se crean en un archivo JavaScript separado y se enlazan al documento HTML
+			utilizando la etiqueta &lt;script&gt; con el atributo "src".</li>
+	</ol>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Imágenes -->
+	<h2 id="imagenes">Imágenes</h2>
+	<!--! El atributo 'alt' es un texto alternativo que se mostrará en caso de que la ruta de la imagen no se pueda cargar -->
+	<!--! Los formatos más populares soportados son JPEG, PNG, GIF, SVG, WebP -->
+	<!--! Las imágenes tienen los atributos width y height para definir su tamaño en pixeles. Aunque lo ideal es utilizar CSS para controlar el tamaño de las imágenes -->
+	<img src="img/periodic-table-of-html-elements.png" alt="Tabla Periódica de los Elementos HTML">
+	<img src="img/puesta-sol.jpg" alt="Puesta del sol y kEnAi">
+	<img src="img/this-is-fine.gif" alt="Meme del perro This Is Fine">
+	<img src="img/kEnAi.svg" alt="KenAi">
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* SVG (Scalable Vector Graphics) -->
+	<h2 id="svg">SVG</h2>
+	<!--! Los SVG son gráficos vectoriales escalables que se definen en XML -->
+	<img src="img/bextlan-logos.svg" alt="Bextlán... lugar de bits, vectores y pixeles">
+	<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path fill-rule="evenodd" clip-rule="evenodd"
+			d="M5 7H19C19.5523 7 20 7.44771 20 8V16C20 16.5523 19.5523 17 19 17H5C4.44772 17 4 16.5523 4 16V8C4 7.44772 4.44772 7 5 7ZM2 8C2 6.34315 3.34315 5 5 5H19C20.6569 5 22 6.34315 22 8V16C22 17.6569 20.6569 19 19 19H5C3.34315 19 2 17.6569 2 16V8ZM10 9L14 12L10 15V9Z"
+			fill="currentColor" />
+	</svg>
+	<img src="img/fox-svgrepo-com.svg" alt="Fox in SVG">
+	<br>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Figuras -->
+	<h2 id="figuras">Figuras</h2>
+	<!--! Es una etiqueta semántica porque representa contenido que por sí solo se explica y generalmente es una imagen -->
+	<figure>
+		<img src="img/periodic-table-of-html-elements.png" alt="Periodic Table of HTML Elements">
+		<!--! El figcaption proporciona una descripción para la figura, sin embargo, es opcional agregarlo -->
+		<figcaption>Tabla Periódica de los Elementos HTML</figcaption>
+	</figure>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Listas Ordenadas -->
+	<h2 id="listas-ordenadas">Listas Ordenadas</h2>
+	<h3>Lista ordenada por defecto</h3>
+	<ol>
+		<li>Primavera</li>
+		<li>Verano</li>
+		<li>Otoño</li>
+		<li>Invierno</li>
+	</ol>
+	<!--! start es un atributo que me permite iniciar una lista en un número específico -->
+	<h3>Lista ordenada con inicio personalizado</h3>
+	<ol start="3">
+		<li>Primavera</li>
+		<li>Verano</li>
+		<li>Otoño</li>
+		<li>Invierno</li>
+	</ol>
+	<!--! reversed es un atributo booleano (porque si el atributo existe, se aplica) que permite invertir el orden de los elementos de la lista -->
+	<h3>Lista ordenada invertida</h3>
+	<ol reversed>
+		<li>Primavera</li>
+		<li>Verano</li>
+		<li>Otoño</li>
+		<li>Invierno</li>
+	</ol>
+	<!--! type es un atributo que me permite cambiar el tipo de numeración de la lista. Los valores más comunes son: "1" para números, "A" para letras mayúsculas, "a" para letras minúsculas, "I" para números romanos mayúsculos y "i" para números romanos minúsculos -->
+	<h3>Lista ordenada con tipo de numeración personalizada</h3>
+	<ol type="I">
+		<li>Primavera</li>
+		<li>Verano</li>
+		<li>Otoño</li>
+		<li>Invierno</li>
+	</ol>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Listas Desordenadas -->
+	<h2 id="listas-desordenadas">Listas Desordenadas</h2>
+	<!--! type es un atributo que me permite cambiar el tipo de viñeta de la lista. Los valores más comunes son: "disc" para un círculo sólido (valor por defecto), "circle" para un círculo vacío y "square" para un cuadrado -->
+	<ul>
+		<li>HTML</li>
+		<li>CSS</li>
+		<li>JavaScript</li>
+	</ul>
+	<ul type="circle">
+		<li>HTML</li>
+		<li>CSS</li>
+		<li>JavaScript</li>
+	</ul>
+	<ul type="square">
+		<li>HTML</li>
+		<li>CSS</li>
+		<li>JavaScript</li>
+	</ul>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Listas de Definición -->
+	<h2 id="listas-definicion">Listas de Definición</h2>
+	<dl>
+		<!--! dt es el término que se va a definir -->
+		<dt>HTML</dt>
+		<!--! dd es la definición del término -->
+		<dd>Lenguaje de marcado utilizado para estructurar contenido en la web.</dd>
+		<dt>CSS</dt>
+		<dd>Lenguaje de definición de estilos utilizado para diseñar y maquetar contenido en la web.</dd>
+		<dt>JavaScript</dt>
+		<dd>Lenguaje de programación utilizado para agregar interactividad a las páginas web.</dd>
+	</dl>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Tablas -->
+	<h2 id="tablas">Tablas</h2>
+	<table>
+		<!--! tr define las filas de la tabla (table row) -->
+		<tr>
+			<td>Nombre</td>
+			<td>Constelación</td>
+			<td>Tipo</td>
+		</tr>
+		<tr>
+			<!--! td es la celda de la tabla (table data) -->
+			<td>Ikki</td>
+			<td>Fénix</td>
+			<td>Bronce</td>
+		</tr>
+		<tr>
+			<td>Shaina</td>
+			<td>Ofiuco</td>
+			<td>Plata</td>
+		</tr>
+		<tr>
+			<td>Saga</td>
+			<td>Géminis</td>
+			<td>Dorado</td>
+		</tr>
+	</table>
+
+	<br><br><br>
+
+	<!--! Podemos crear grupos de filas utilizando las etiquetas <thead>, <tbody> y <tfoot>. Simplemente sirven para agrupar filas de la tabla y aplicar estilos o realizar operaciones específicas sobre esos grupos -->
+	<table>
+		<!--! "Cabecera" de la tabla -->
+		<thead>
+			<!--! Tanto en theade como en tfoot, se suele utilizar th que es una etiqueta de encabezado de tabla (table header) -->
+			<tr>
+				<th colspan="3">Tabla de los Santos de Atena</th>
+			</tr>
+			<tr>
+				<th>Nombre</th>
+				<th>Constelación</th>
+				<th>Tipo</th>
+			</tr>
+		</thead>
+		<!--! "Cuerpo" de la tabla -->
+		<tbody>
+			<tr>
+				<!--! td es la celda de la tabla (table data) -->
+				<td>Ikki</td>
+				<td>Fénix</td>
+				<td>Bronce</td>
+			</tr>
+			<tr>
+				<td>Mistry</td>
+				<td>Lagarto</td>
+				<td>Plata</td>
+			</tr>
+			<tr>
+				<td>Saga</td>
+				<td>Géminis</td>
+				<td>Dorado</td>
+			</tr>
+			<tr>
+				<td>Shaina</td>
+				<!-- !rowspan al igual que colspan, es un atributo que permite que una celda ocupe varias filas -->
+				<td rowspan="2">Ofiuco</td>
+				<td>Plata</td>
+			</tr>
+			<tr>
+				<!-- !rowspan al igual que colspan, es un atributo que permite que una celda ocupe varias filas -->
+				<td>Odiseo</td>
+				<!--! No se agrega un td porque la celda de "Ofiuco" ocupa dos filas -->
+				<td>Dorado</td>
+			</tr>
+		</tbody>
+
+		<!--! "Pie" de la tabla -->
+		<tfoot>
+			<tr>
+				<!--! colspan es un atributo que permite que una celda ocupe varias columnas -->
+				<th colspan="3"><small>Saint Seiya fue creado por Masami Kurumada</small></th>
+			</tr>
+		</tfoot>
+	</table>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Enlaces -->
+	<h2 id="enlaces">Enlaces</h2>
+	<!--! Enlace relativo -->
+	<a href="hola.html">Enlace interno hacia la página <i>Hola.html</i></a>
+	<br>
+	<!--! Enlace absoluto -->
+	<!--! target es un atributo que permite especificar dónde se abrirá el enlace. El valor "_blank" indica que se abrirá en una nueva pestaña o ventana. Se recomienda utilizar rel="nofollow" para enlaces externos, para indicarle a los motores de búsqueda que no sigan ese enlace porque no es relevante para el SEO, es decir, ya no tiene nada que ver con el contenido de nuestro sitio web -->
+	<a href="https://jonmircha.com" target="_blank" rel="nofollow">Enlace externo al sitio web: jonmircha.com</a>
+	<br>
+	<!--! Enlace con imagen -->
+	<a href="https://jonmircha.com" target="_blank">
+		<img src="img/kEnAi.svg" alt="Ir hacia mis cursos en jonmircha.com" width="40" height="40">
+	</a>
+	<!--! Enlace con SVG -->
+	<a href="https://youtube.com/@jonmircha" target="_blank">
+		<!--! Podemos incluir cualquier contenido dentro de un enlace, no solo texto. En este caso, incluimos un ícono en formato SVG dentro del enlace -->
+		<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path fill-rule="evenodd" clip-rule="evenodd"
+				d="M5 7H19C19.5523 7 20 7.44771 20 8V16C20 16.5523 19.5523 17 19 17H5C4.44772 17 4 16.5523 4 16V8C4 7.44772 4.44772 7 5 7ZM2 8C2 6.34315 3.34315 5 5 5H19C20.6569 5 22 6.34315 22 8V16C22 17.6569 20.6569 19 19 19H5C3.34315 19 2 17.6569 2 16V8ZM10 9L14 12L10 15V9Z"
+				fill="currentColor" />
+		</svg>
+	</a>
+	<br>
+
+	<!--* Enlaces y Protocolos especiales -->
+	<!--! Aparte de que los enlaces sirven para generar anclas internas y poder acceder a otras páginas, también existen protocolos especiales como mailto: para enviar correos electrónicos o tel: para realizar llamadas telefónicas. -->
+	<a href="mailto:hola@jonmircha.com">Enlace a correo electrónico</a>
+	<br>
+	<a href="tel:5555555555">Enlace a número telefónico</a>
+	<br>
+	<!--! Se pueden utilizar otros protocolos especiales, como WhatsApp, Messenger, Telegram, servicio de mensajería, etc., para saber lo que se tendría que colocar en el href, se tendría que investigar directamente en el sitio del proveedor -->
+	<a href="https://wa.me/5555555555?text=Esto es un texto opcional" target="_blank">Enlace hacia WhatsApp</a>
+	<br>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Elementos interactivos -->
+	<h2 id="elementos-interactivos">Elementos interactivos</h2>
+	<button onclick="alert('Hola, haz dado clic en el botón')">Este es un botón</button>
+	<br><br>
+	<!--! Etiqueta para generar acordeones -->
+	<details>
+		<!--! summary es el título del acordeón -->
+		<summary>Título del acordeón</summary>
+		<!--! Contenido del acordeón (cualquier elemento HTML) -->
+		<article>
+			<h3>Contenido del Acordeón</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ullam sed distinctio aut dolor exercitationem?
+				Explicabo officia libero rem est delectus minus aut autem minima, at alias nam veritatis reprehenderit possimus.
+			</p>
+			<img src="img/puesta-sol.jpg" alt="Puesta del sol y kEnAi">
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet blanditiis modi nesciunt voluptas accusamus
+				aliquam ex ratione cupiditate laboriosam placeat, labore magni doloribus voluptatibus tempore, magnam quis
+				deleniti neque harum!</p>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perspiciatis dolor veniam mollitia odit maxime
+				reiciendis repudiandae illo earum ipsam natus et nihil hic officiis velit harum magnam, soluta neque dolorum.
+			</p>
+		</article>
+	</details>
+	<br>
+	<!--! open es un atributo booleano que indica si el acordeón está abierto por defecto -->
+	<details open>
+		<!--! summary es el título del acordeón -->
+		<summary>Título del acordeón</summary>
+		<!--! Contenido del acordeón (cualquier elemento HTML) -->
+		<article>
+			<h3>Contenido del Acordeón</h3>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ullam sed distinctio aut dolor exercitationem?
+				Explicabo officia libero rem est delectus minus aut autem minima, at alias nam veritatis reprehenderit
+				possimus.
+			</p>
+			<img src="img/puesta-sol.jpg" alt="Puesta del sol y kEnAi">
+			<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet blanditiis modi nesciunt voluptas accusamus
+				aliquam ex ratione cupiditate laboriosam placeat, labore magni doloribus voluptatibus tempore, magnam quis
+				deleniti neque harum!</p>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perspiciatis dolor veniam mollitia odit maxime
+				reiciendis repudiandae illo earum ipsam natus et nihil hic officiis velit harum magnam, soluta neque dolorum.
+			</p>
+		</article>
+	</details>
+	<br>
+
+	<!--! Es una etiqueta experimental (la cual todavía no es soportada por todos los navegadores) que permite abrir un cuadro de diálogo modal. El atributo open es lo que permite que se muestre el cuadro de diálogo por defecto -->
+	<dialog open>
+		Esto es una ventana modal en HTML
+	</dialog>
+
+	<br><br><br>
+	<a href="index.html#inicio">👆</a>
+	<hr>
+
+	<!--* Audio y Video -->
+	<!--! Tanto las etiquetas de audio y vídeo son etiquetas en línea -->
+	<h2 id="audio-video">Audio y Video</h2>
+	<!--! A continuación se muestran algunos atributos. Para ver más atributos visitar: https://htmlreference.io/element/audio/: -->
+	<!--! controls: permite que se muestren los controles de reproducción, si no se usa, no se mostrará nada -->
+	<!--! autoplay: permite que se inicie la reproducción automáticamente -->
+	<!--! loop: permite que el audio se reproduzca en un bucle infinito -->
+	<!--! muted: permite que el audio se reproduzca sin sonido -->
+	<!--! preload (se recomienda siempre usarla tanto en audio como en vídeo): permite especificar si el audio debe cargarse al cargar la página, es decir, aunque el usuario todavía no comience a reproducirlo, comenzará a pre cargar en el caché el track de audio, para que cuando el usuario lo reproduzca, la reproducción sea más rápida -->
+	<audio src="media/Feels-PatrickPatrikios.mp3" autoplay controls loop muted preload></audio>
+	<!--! Tiene los mismos atributos que el audio, más algunos extras: -->
+	<!--! width: permite especificar el ancho del vídeo -->
+	<!--! height: permite especificar la altura del vídeo -->
+	<!--! poster: permite especificar una imagen que se mostrará antes de que el vídeo comience a reproducirse. La imagen debería tener el mismo tamaño que el vídeo para evitar distorsiones o podría editarse desde el CSS -->
+	<video src="media/kenai.mp4" controls loop muted preload poster="img/fox-svgrepo-com.svg"></video>
+	<br>
+	<a href="#inicio">👆</a>
+	<hr>
+
+	<!--* Iframes -->
+	<!--! Se recomienda evitar su uso a menos que sea absolutamente necesario, ya que pueden afectar la seguridad y el rendimiento de la página -->
+	<h2 id="iframes">Iframes</h2>
+	<!--! iframe puede incluir cualquier documento HTML, PDF, video, mapa, etc. Y son elementos en línea -->
+	<iframe src="hola.html" frameborder="1"></iframe>
+	<br>
+	<!--! Muchas páginas bloquean el contenido de iframes que provienen de dominios diferentes por razones de seguridad -->
+	<iframe src="https://jonmircha.com" frameborder="0"></iframe>
+	<br>
+	<iframe src="media/emmet-cheat-sheet.pdf" frameborder="0"></iframe>
+	<br>
+	<a href="#inicio">👆</a>
+	<hr>
+
+	<!--* Formularios -->
+	<h2 id="formularios">Formularios</h2>
+	<h3>Elementos de Formularios</h3>
+	<!--! Los input son elementos en línea. El type por defecto es 'text' -->
+	<input type="text"><br><br>
+	<input type="checkbox"><br><br>
+	<input type="radio"><br><br>
+	<input type="date"><br><br>
+	<input type="color"><br><br>
+	<input type="button" value="Botón"><br><br>
+	<input type="submit"><br><br>
+	<input type="reset"><br><br>
+	<input type="file"><br><br>
+	<!--! El atributo multiple permite seleccionar múltiples archivos -->
+	<input type="file" multiple><br><br>
+	<!--! El atributo hidden permite ocultar un campo del formulario. Los input ocultos sirven para que cuando el formulario se envíe, uno como programador podamos enviar información adicional sin que el usuario la vea -->
+	<!--! El atributo name se usa para que el servidor al cual le enviamos la información de un formulario pueda capturar en variables la información del usuario, es decir, lo que esté en name es el nombre de la variable -->
+	<input type="hidden" name="idioma" value="es"><br><br>
+	<!--! Aunque podría parecer similar al input de tipo text, el input de tipo email permite validar que el valor ingresado sea un correo electrónico válido, además que en dispositivos móviles suele mostrar un teclado optimizado para ingresar correos electrónicos -->
+	<input type="email"><br><br>
+	<input type="number"><br><br>
+	<input type="tel"><br><br>
+	<input type="password"><br><br>
+	<input type="search"><br><br>
+	<!--! El elemento textarea permite ingresar texto multilínea. Los atributos cols y rows permiten especificar el número de columnas y filas visibles -->
+	<textarea cols="50" rows="5"></textarea><br><br>
+	<select>
+		<option>HTML</option>
+		<option>CSS</option>
+		<option>JavaScript</option>
+	</select>
+	<br><br>
+
+	<!--! Con el atributo multiple, se pueden seleccionar múltiples opciones -->
+	<select multiple>
+		<option>HTML</option>
+		<option>CSS</option>
+		<option>JavaScript</option>
+		<option>PHP</option>
+		<option>Python</option>
+	</select>
+	<br><br>
+
+	<!--* Atributos de inputs y Formularios -->
+	<!--! Si se tendrá un input solo lectura se recomienda también usar el atributo disabled -->
+	<input type="text" readonly value="Input readonly y disabled" disabled><br><br>
+	<input type="text" placeholder="Escribe tu nombre"><br><br><br>
+
+	<h3>Ejemplo de Formularios</h3>
+	<h4>Formulario de Login</h4>
+	<!--! Etiqueta para formulario, es de tipo bloque. El atributo action especifica la URL a la que se enviarán los datos del formulario. El atributo method especifica el método HTTP que se utilizará al enviar el formulario: get o post, por defecto siempre se envían por get -->
+	<!--! El método get envía los datos del formulario como parámetros en la URL, mientras que el método post los envía en el cuerpo de la solicitud HTTP -->
+	<!--! Para evitar que ninguno de los input del formulario se autocompleten, se puede usar el atributo autocomplete="off". En caso de solo querer desactivar el autocompletado de un campo específico, se puede usar autocomplete="off" en ese input. Para que el autocomplete="on" funcione correctamente, el atributo name debe estar presente en el input -->
+	<form action="https://example.com/submit" method="post" autocomplete="off">
+		<!--! El atributo for se utiliza para asociar una etiqueta <label> con un elemento de formulario específico. El valor del atributo for debe coincidir con el id del elemento de formulario -->
+		<label for="usuario">Usuario:</label>
+		<!--! Para que el formulario funcione correctamente, se deben incluir elementos de entrada con atributos name. Esto permitirá que el servidor capture la información enviada -->
+		<!--! El atributo pattern permite especificar una expresión regular que el valor del campo debe cumplir -->
+		<!--! El atributo title complementa el mensaje de error que se muestra cuando el valor no cumple con el patrón especificado -->
+		<input type="text" id="usuario" name="usuario" placeholder="Escribe tu usuario" pattern="^[A-Za-z]+$"
+			title="El usuario solo puede contener letras"><br><br>
+		<!-- <input type="email" name="email"  autocomplete="off" > -->
+		<label for="password">Password:</label>
+		<!--! El atributo required indica que el campo es obligatorio. Si no se completa, el formulario no se enviará -->
+		<input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required><br><br>
+
+		<!--! Cuando se envía el formulario, los datos se envían a la URL especificada en el atributo action, creando una URL con los datos del formulario, por ejemplo: https://example.com/submit?usuario=User&password=MyPassword -->
+		<input type="submit">
+		<br>
+		<input type="reset">
+	</form>
+
+	<!--* Selects, Radios y Checkbox -->
+	<h4>Selects, Radios y Checkbox</h4>
+	<form>
+		<p>Elige tu idioma</p>
+		<select name="idioma" required>
+			<option value="" disabled>Elige una opción</option>
+			<option value="es">Español</option>
+			<option value="en">Inglés</option>
+			<!--! El atributo selected indica que esta opción está seleccionada por defecto -->
+			<option value="fr" selected>Francés</option>
+			<option value="it">Italiano</option>
+			<option value="pt">Portugés</option>
+		</select>
+
+		<p>Elige tu lenguaje de programación favorito:</p>
+		<!--! Los input de tipo radio deben tener el mismo name para que solo se pueda seleccionar uno -->
+		<!--! El atributo required indica que se debe seleccionar una opción antes de enviar el formulario. NO es necesario agregarlo a todas las opciones, con que se agregue a una es suficiente -->
+		<input type="radio" name="lenguaje" value="js" id="radio-js" required>
+		<!--! El atributo checked indica que este radio button está seleccionado por defecto -->
+		<!-- <input type="radio" name="lenguaje" value="js" id="radio-js" checked> -->
+		<label for="radio-js">JavaScript</label>
+
+		<input type="radio" name="lenguaje" value="py" id="radio-python">
+		<label for="radio-python">Python</label>
+
+		<input type="radio" name="lenguaje" value="php" id="radio-php">
+		<label for="radio-php">PHP</label>
+
+		<p>Elige tus intereses</p>
+		<label>
+			<!--! El atributo name podría ser el mismo o podría ser diferente. Recordemos que name es la forma en que el servidor identifica los datos enviados, por lo que si queremos enviar múltiples valores para el mismo nombre (un arreglo), debemos usar el mismo name, en caso contrario, tendremos que "crear variables por cada opción en el servidor" -->
+			<!--! Si cada checkbox tuviera su nombre diferente, se podría omitir el value, lo que se enviaría es un on u off si se seleccionó o no, respectivamente -->
+			<input type="checkbox" name="intereses" value="deportes" checked>
+			Deportes
+		</label>
+		<label>
+			<input type="checkbox" name="intereses" value="finanzas">
+			Finanzas
+		</label>
+		<label>
+			<!--! El atributo required indica que se debe seleccionarse esa opción antes de enviar el formulario. Por lo que si se necesita más de una opción obligatoria, se le tiene que poner required a todas las necesarias -->
+			<input type="checkbox" name="intereses" value="salud" required>
+			Salud
+		</label>
+		<label>
+			<input type="checkbox" name="intereses" value="politica">
+			Política
+		</label>
+		<label>
+			<input type="checkbox" name="intereses" value="ecologia">
+			Ecología
+		</label>
+		<p>
+			<label>
+				<input type="checkbox" name="terminos" required>
+				¿Aceptas los términos y condiciones?
+			</label>
+		</p>
+		<br><br>
+		<input type="submit">
+		<input type="reset">
+	</form>
+	<br>
+	<a href="#inicio">👆</a>
+	<hr>
+
+	<!--* DataAtributtes -->
+	<!--! Los data-attributes nos permiten almacenar información personalizada en los elementos HTML. Se accede a ellos mediante JavaScript usando el prefijo dataset. -->
+	<!--! Html nos permite agregar atributos personalizados ("inventados") a las etiquetas. El atributo debe comenzar con "data-" seguido de un nombre personalizado. -->
+	<h2 id="data-attributes">Data Atributtes</h2>
+
+	<!-- Imaginemos que el usuario puede darle clic a cualquiera de estas opciones y al darle clic vaya a una base de datos y traiga información de la estación -->
+	<ul>
+		<!--! NO confundir el data-id o data-name con los atributos id o name normales. Estos son atributos personalizados que podemos usar para almacenar información adicional. -->
+		<li data-id="1" data-name="spring">Primavera</li>
+		<li data-id="2" data-name="summer">Verano</li>
+		<li data-id="3" data-name="autumn">Otoño</li>
+		<li data-id="4" data-name="winter">Invierno</li>
+	</ul>
+	<a href="#inicio">👆</a>
+	<hr>
+
+	<h2 id="meta-seo">Metaetiquetas para SEO y móviles</h2>
+	<!--! Recordemos que estas meta etiquetas se establecen en el <head> del documento HTML. -->
+
+	<a href="#inicio">👆</a>
+	<hr>
+
+	<h2 id="accessibilidad-web">Accessibilidad Web</h2>
+	<h3 role="title">Las estaciones del año</h3>
+	<ul role="list">
+		<li tabindex="1" role="listitem">Primavera</li>
+		<li tabindex="2" role="listitem">Verano</li>
+		<li tabindex="4" role="listitem">Otoño</li>
+		<li tabindex="3" role="listitem">Invierno</li>
+	</ul>
+	<a role="link" aria-label="En este enlace encontrarás más información sobre las estaciones del año" href="#"
+		target="_blank">Más información...</a>
+	<!--
+        https://web.dev/accessible/
+        https://html5accessibility.com/
+        https://www.w3.org/blog/news/archives/8889
+        https://www.youtube.com/channel/UCU6ljj3m1fglIPjSjs2DpRA/videos
+         -->
+	<br>
+	<a href="#inicio">👆</a>
+	<hr>
+	<script>
+		console.log('Hola, estamos aprendiendo HTML.');
+	</script>
+	<script src="assets/codigos.js"></script>
+</body>
+
+</html>
